@@ -1,0 +1,13 @@
+version: '3.8'
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - FLASK_ENV=production
+      - MODEL_PATH=/app/spam_prediction/model.pkl
+      - TRANSFORM_PATH=/app/spam_prediction/tranform.pkl
+    volumes:
+      - ./:/app:rw
+    restart: unless-stopped
